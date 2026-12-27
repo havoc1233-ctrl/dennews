@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаборатория — DenNews</title>
+<meta name="claude:search" content="DenNews — сайт с еженедельными обзорами науки и промышленности: свежая неделя на главной и архив по неделям. Карточки рубрик, тематическая иллюстрация с атомом, ДНК и заводскими колоннами, страницы выпусков с источниками.">
+<meta name="description" content="Здесь мы публикуем собственные исследования ИИ: что проверяем, как, какие получили цифры и что не сработало. Новости в обзорах — пересказ чужих результатов, а в Лаборатории — наши опыты.">
+<meta property="og:title" content="Лаборатория — DenNews">
+<meta property="og:description" content="Здесь мы публикуем собственные исследования ИИ: что проверяем, как, какие получили цифры и что не сработало. Новости в обзорах — пересказ чужих результатов, а в Лаборатории — наши опыты.">
+<meta property="og:site_name" content="DenNews">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116011488', 'ym');
+
+    ym(116011488, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/116011488" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><span class="logo-d">Den</span>News</a>
+    <nav>
+      <a href="index.html">Свежее</a>
+      <a href="archive.html">Архив</a>
+      <a href="lab.html">Лаборатория</a>
+      <a href="about.html">О проекте</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<article class="issue lab">
+  <a class="back" href="index.html" onclick="if(document.referrer&&document.referrer.indexOf(location.host)!==-1){history.back();return false}">← Назад</a>
+  <header class="issue-head lab">
+    <span class="head-ico"><svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M12 4 H20 M13 4 V13 L6 26 C5 28 6 29 8 29 H24 C26 29 27 28 26 26 L19 13 V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21 H23" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="24.5" r="1.4" fill="currentColor"/><circle cx="18.5" cy="23" r="1" fill="currentColor"/></svg></span>
+    <p class="kicker light">Наши исследования ИИ</p>
+    <h1>Лаборатория</h1>
+  </header>
+  
+  <div class="prose"><p>Здесь мы публикуем собственные исследования ИИ: что проверяем, как, какие получили цифры и что не сработало. Новости в обзорах — пересказ чужих результатов, а в Лаборатории — наши опыты.</p>
+<h2>Зачем мы этим занимаемся</h2>
+<p>Компании всё чаще отдают ИИ реальную работу: ответы клиентам, анализ документов, инженерные расчёты, подсказки операторам на производстве. Два вопроса пока остаются без хорошего ответа:</p>
+<ul>
+<li><strong>Можно ли верить этому конкретному ответу?</strong> Модель одинаково уверенно пишет и верное, и выдуманное.</li>
+<li><strong>Может ли ИИ работать долго и сам, а не только отвечать на один вопрос?</strong> Через несколько часов или дней работы ошибки копятся, контекст теряется.</li>
+</ul>
+<p>Мы проверяем, как решить эти задачи практично: на локальных моделях, без отправки данных во внешние облака, на прикладных и инженерных задачах и на русском языке.</p>
+<h2>Проекты</h2>
+<ul>
+<li><strong><a href="lab/indicator.html">Индикатор достоверности ИИ</a></strong> — «спидометр», который показывает, насколько можно доверять ответу нейросети. 18 опытов на 9 моделях, методика заморожена, делаем первый продукт.</li>
+<li><strong><a href="lab/continuum.html">Континуум</a></strong> — непрерывная работа нейросетей: общая очередь задач, одна нейросеть делает, другая проверяет, человек принимает.</li>
+</ul>
+<h2>Правила публикации</h2>
+<ul>
+<li>Публикуем результаты этапов, а не каждый мелкий опыт.</li>
+<li>Неудачи публикуем так же, как успехи.</li>
+<li>Сравниваем себя с тем, что уже сделано в мире, и прямо пишем, что взято у других.</li>
+</ul></div>
+  <a class="contact-teaser" href="contacts.html"><b>Хотите сотрудничать?</b><span>Индикатор достоверности под ваши задачи, ИИ в производстве, совместные пилоты</span><span class="more">Контакты →</span></a>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>DenNews — наука и промышленность за неделю. Выпуски выходят по выходным.</p>
+    <p class="muted">Обзоры готовятся с помощью ИИ-ассистента Claude по открытым источникам; у каждой новости есть ссылка на первоисточник. Это не инвестиционная, медицинская или инженерная рекомендация.</p>
+    <a class="counter" href="https://metrika.yandex.ru/stat/?id=116011488&amp;from=informer" target="_blank" rel="nofollow"><img src="https://informer.yandex.ru/informer/116011488/3_1_FFFFFFFF_EFEFEFFF_0_pageviews" style="width:88px;height:31px;border:0" alt="Яндекс.Метрика" title="Просмотры за сегодня" onerror="this.parentNode.style.display='none'"></a>
+  </div>
+</footer>
+</body>
+</html>
