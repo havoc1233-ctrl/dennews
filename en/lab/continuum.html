@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuum — DenNews</title>
+<meta name="description" content="The goal: neural networks that work continuously, not only on call. Projects put tasks into a shared queue, networks take them in order, one does the work, another checks it, and a person accepts the result.">
+<meta property="og:title" content="Continuum — DenNews">
+<meta property="og:description" content="The goal: neural networks that work continuously, not only on call. Projects put tasks into a shared queue, networks take them in order, one does the work, another checks it, and a person accepts the result.">
+<meta property="og:site_name" content="DenNews">
+<link rel="alternate" hreflang="ru" href="https://dennews.ru/lab/continuum.html">
+<link rel="alternate" hreflang="en" href="https://dennews.ru/en/lab/continuum.html">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116011488', 'ym');
+
+    ym(116011488, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/116011488" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../index.html"><span class="logo-d">Den</span>News</a>
+    <nav>
+      <a href="../index.html">Latest</a>
+      <a href="../archive.html">Archive</a>
+      <a href="../lab.html">Lab</a>
+      <a href="../about.html">About</a>
+      <a href="../contacts.html">Contact</a>
+    </nav>
+    <a class="lang" href="../../lab/continuum.html" hreflang="ru" lang="ru" title="Русская версия">RU</a>
+  </div>
+</header>
+<main class="wrap">
+<article class="issue lab">
+  <a class="back" href="../lab.html" onclick="if(document.referrer&&document.referrer.indexOf(location.host)!==-1){history.back();return false}">← Back</a>
+  <header class="issue-head lab">
+    <span class="head-ico"><svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M12 4 H20 M13 4 V13 L6 26 C5 28 6 29 8 29 H24 C26 29 27 28 26 26 L19 13 V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21 H23" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="24.5" r="1.4" fill="currentColor"/><circle cx="18.5" cy="23" r="1" fill="currentColor"/></svg></span>
+    <p class="kicker light">Lab</p>
+    <h1>Continuum</h1>
+  </header>
+  <img class="cover" src="../../img/continuum.jpg" alt="" loading="lazy">
+  <div class="prose"><p><strong>The goal:</strong> neural networks that work continuously, not only on call. Projects put tasks into a shared queue, networks take them in order, one does the work, another checks it, and a person accepts the result. Work does not stop while the person is busy with something else.</p>
+<h2>How it works</h2>
+<figure class="diagram">
+<svg viewBox="0 0 760 250" role="img" aria-label="Diagram of Continuum" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#566170"/></marker></defs>
+<g font-size="13" fill="#10131a">
+<rect x="10" y="80" width="130" height="70" rx="10" fill="#eef4fb" stroke="#0b4f8a"/>
+<text x="75" y="108" text-anchor="middle" font-weight="700">Projects</text>
+<text x="75" y="128" text-anchor="middle" font-size="11.5">submit tasks</text>
+<rect x="175" y="80" width="130" height="70" rx="10" fill="#fff" stroke="#10131a"/>
+<text x="240" y="108" text-anchor="middle" font-weight="700">Task queue</text>
+<text x="240" y="128" text-anchor="middle" font-size="11.5">statuses and cards</text>
+<rect x="340" y="20" width="150" height="70" rx="10" fill="#fff" stroke="#0b4f8a"/>
+<text x="415" y="48" text-anchor="middle" font-weight="700">Worker</text>
+<text x="415" y="68" text-anchor="middle" font-size="11.5">one network</text>
+<rect x="340" y="140" width="150" height="70" rx="10" fill="#fff" stroke="#0b4f8a"/>
+<text x="415" y="168" text-anchor="middle" font-weight="700">Checker</text>
+<text x="415" y="188" text-anchor="middle" font-size="11.5">another network</text>
+<rect x="525" y="80" width="105" height="70" rx="10" fill="#fff8f8" stroke="#c1121f" stroke-dasharray="5 4"/>
+<text x="577" y="108" text-anchor="middle" font-weight="700">Indicator</text>
+<text x="577" y="128" text-anchor="middle" font-size="11.5">to be built in</text>
+<rect x="660" y="80" width="90" height="70" rx="10" fill="#eef4fb" stroke="#0b4f8a"/>
+<text x="705" y="108" text-anchor="middle" font-weight="700">Person</text>
+<text x="705" y="128" text-anchor="middle" font-size="11.5">accepts</text>
+</g>
+<g stroke="#566170" stroke-width="1.6" fill="none" marker-end="url(#ac)">
+<path d="M140 115 H172"/><path d="M305 105 C322 105 322 55 337 55"/><path d="M415 90 V137"/>
+<path d="M490 175 C510 175 508 130 522 125"/><path d="M630 115 H657"/>
+<path d="M705 150 C705 238 240 238 240 153"/>
+</g>
+<text x="470" y="244" text-anchor="middle" font-size="11.5" fill="#566170" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif">a person’s comment sends the task back to the queue</text>
+</svg>
+</figure>
+
+<p>Each task is a row in the queue with a status (new, in progress, done, accepted) and a card with the details. The worker picks up tasks during a scheduled check of the queue, the checker verifies a sample of the results, and the person accepts them or writes a comment. A single project may have no more than two open tasks at a time, so the queue does not clog up. The architecture is being debugged and will be refined.</p>
+<h2>Why it is needed</h2>
+<p>Today AI mostly answers a question and stops. To become a real co-worker, it has to work for hours and days: pick up tasks itself, avoid piling up mistakes, survive failures and know when to call a person. Having one network check another is the main way to stop fabrications without a person at every step.</p>
+<h2>What has been done</h2>
+<ul>
+<li><strong>The first task in the queue</strong>: a set of 150 questions with verified answers for stage 4 of the <a href="indicator.html">Reliability Indicator</a>. The rule is that the correct answer comes from a primary source, not from a neural network, and a second participant spot-checks at least 30 answers.</li>
+<li><strong>A review of research on the reliability of AI answers</strong> (December 25, 2026). All three papers in the review turned out to be real when checked, and the statistics were recalculated. Its conclusions changed the test plan for the indicator: the sample grew from 100 to 150 questions.</li>
+</ul>
+<h2>What others have done</h2>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>What it is about</th>
+<th>What is missing for our purposes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener">METR: the length of tasks AI can complete</a></td>
+<td>How long a task an AI agent can complete on its own; the length doubles every few months (<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">update, November 2026</a>)</td>
+<td>Measures one long task, not a continuous flow of different tasks</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/pdf/2505.05115" target="_blank" rel="noopener">The half-life of agent success rates</a></td>
+<td>An agent’s chance of success falls with task length, roughly following a half-life law</td>
+<td>An observation, not a way to keep work going</td>
+</tr>
+<tr>
+<td><a href="https://github.com/letta-ai/letta" target="_blank" rel="noopener">Letta (formerly MemGPT)</a></td>
+<td>An open framework for agents with long-term memory that run as persistent services</td>
+<td>Solves memory, but not mutual checking or trust assessment</td>
+</tr>
+</tbody>
+</table>
+<h2>How our approach differs</h2>
+<ul>
+<li><strong>Several networks from different companies in one queue:</strong> the worker and the checker come from different families, so they make the same mistake less often.</li>
+<li><strong>Real project tasks</strong>, not test sets.</li>
+<li><strong>A built-in trust sensor.</strong> Once the <a href="indicator.html">Reliability Indicator</a> has been tested, it will become a module of Continuum: the system will spot an unreliable result itself and hand it to a person.</li>
+</ul>
+<h2>What we will measure</h2>
+<ol>
+<li><strong>Endurance:</strong> how many tasks and hours pass without human intervention.</li>
+<li><strong>Quality:</strong> the share of results accepted without comments, and how many mistakes the checker caught.</li>
+<li><strong>Recovery:</strong> how the system survives a failure such as an unavailable model, a lost connection or a restart.</li>
+<li><strong>Memory:</strong> whether the context of a task is lost during long work.</li>
+</ol>
+<h2>Stages</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What we will have</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Debugging the queue</td>
+<td>Tasks reliably move from new to in progress, done and accepted</td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>2. Measurements</td>
+<td>Figures on endurance, quality and recovery</td>
+<td>Ahead</td>
+</tr>
+<tr>
+<td>3. Indicator inside</td>
+<td>The system flags unreliable results itself</td>
+<td>After stage 4 of the Indicator</td>
+</tr>
+</tbody>
+</table></div>
+  <a class="contact-teaser" href="../contacts.html"><b>Want to work together?</b><span>A reliability indicator for your tasks, AI in industry, joint pilots</span><span class="more">Contact →</span></a>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>DenNews — science and industry, week by week. New issues twice a week.</p>
+    <p class="muted">The reviews are prepared from open sources with the help of the AI assistant Claude; every story links to its source. This is not investment, medical or engineering advice.</p>
+    <a class="counter" href="https://metrika.yandex.ru/stat/?id=116011488&amp;from=informer" target="_blank" rel="nofollow"><img src="https://informer.yandex.ru/informer/116011488/3_1_FFFFFFFF_EFEFEFFF_0_pageviews" style="width:88px;height:31px;border:0" alt="Yandex Metrica" title="Views today" onerror="this.parentNode.style.display='none'"></a>
+  </div>
+</footer>
+</body>
+</html>

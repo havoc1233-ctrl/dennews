@@ -142,3 +142,15 @@ h2.week::after{content:"";flex:1;height:2px;background:var(--ink);opacity:.85;mi
 .cover{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 18px;aspect-ratio:16/5;object-fit:cover;background:#0b1e33}
 /* на телефонах шапка не липнет: в Safari текст проступал над ней */
 @media(max-width:900px){.top{position:static}}
+
+/* переключатель языка; на телефоне меню второй строкой */
+.lang{flex:none;margin-left:4px;padding:5px 10px;border:1px solid rgba(255,255,255,.45);border-radius:8px;color:#fff;text-decoration:none;font:600 14px/1 var(--sans)}
+.lang:hover{background:rgba(255,255,255,.14)}
+.top-in nav{margin-left:auto}
+@media(max-width:640px){
+  .top-in{height:auto;flex-wrap:wrap;gap:10px 12px;padding-top:12px;padding-bottom:12px}
+  .top-in nav{order:3;width:100%;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 5px;white-space:nowrap}
+  .top-in nav a,.top-in nav a:first-child{display:inline;margin:0;font-size:13px}
+  .lang{margin-left:auto}
+}
+main.wrap{padding-top:22px;padding-bottom:40px}

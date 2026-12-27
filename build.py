@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""DenNews: собирает статический сайт из еженедельных отчётов (markdown).
+"""DenNews: собирает двуязычный статический сайт из выпусков (markdown).
 
-Вход:  src/<rubric>-YYYY-MM-DD.md   (rubric = nauka | prom)
-Выход: docs/  (index.html, archive.html, about.html, issues/*.html, style.css)
+Вход:  src/<rubric>-YYYY-MM-DD.md      русский выпуск (rubric = nauka | prom)
+       src/en/<то же имя>.md           английский перевод
+       _pages/ru|en/*.html             постоянные страницы (Лаборатория, Контакты, О проекте)
+Выход: корень репозитория (русская версия) и en/ (английская).
+       GitHub Pages раздаёт сайт из корня ветки main.
 
-Перед публикацией из текста удаляется всё личное: разделы с возможностями
-для продаж, деньгами, библиотекой, ссылки на claude.ai, пути к локальным папкам,
-обращения на «ты/вы».
+Перед публикацией из выпусков удаляется всё личное; если что-то осталось, сборка останавливается.
 """
 import datetime as dt
 import html
@@ -19,24 +20,71 @@ import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src"
-OUT = ROOT / "docs"
+OUT = ROOT
+PAGES = ROOT / "_pages"
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 
+LANGS = ("ru", "en")
 RUBRICS = {
-    "nauka": {"name": "Наука за неделю", "short": "Наука", "color": "nauka"},
-    "prom": {"name": "Промышленность за неделю", "short": "Промышленность", "color": "prom"},
+    "nauka": {"color": "nauka",
+              "ru": {"name": "Наука за неделю", "short": "Наука"},
+              "en": {"name": "Science This Week", "short": "Science"}},
+    "prom": {"color": "prom",
+             "ru": {"name": "Промышленность за неделю", "short": "Промышленность"},
+             "en": {"name": "Industry This Week", "short": "Industry"}},
 }
-MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля",
-          "августа", "сентября", "октября", "ноября", "декабря"]
+MONTHS = {
+    "ru": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля",
+           "августа", "сентября", "октября", "ноября", "декабря"],
+    "en": ["January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"],
+}
+TXT = {
+    "ru": {
+        "tagline": "наука и промышленность за неделю",
+        "nav": [("index.html", "Свежее"), ("archive.html", "Архив"), ("lab.html", "Лаборатория"),
+                ("about.html", "О проекте"), ("contacts.html", "Контакты")],
+        "switch": "EN", "switch_title": "English version", "back": "← Назад",
+        "foot": "Новые выпуски два раза в неделю.",
+        "legal": "Обзоры готовятся с помощью ИИ-ассистента Claude по открытым источникам; у каждой новости есть ссылка на первоисточник. Это не инвестиционная, медицинская или инженерная рекомендация.",
+        "counter": "Яндекс.Метрика", "counter_t": "Просмотры за сегодня",
+        "read": "Читать выпуск →", "kicker": "Новости два раза в неделю",
+        "h1": "Наука и промышленность <span>за неделю</span>",
+        "intro": "Что нового в науке и что реально внедряют на заводах мира — коротко, с цифрами и ссылками на первоисточники.",
+        "art": "Наука и промышленность", "fresh": "Свежие выпуски", "past": "Прошлые выпуски",
+        "all": "Весь архив →", "archive": "Архив", "archive_h1": "Архив по неделям",
+        "lab": "Лаборатория", "lab_text": "Наши исследования ИИ: индикатор достоверности ответов нейросетей и непрерывная работа ИИ-агентов. Что проверяем, как и что получается.",
+        "open": "Открыть →", "home_title": "наука и промышленность за неделю",
+    },
+    "en": {
+        "tagline": "science and industry, week by week",
+        "nav": [("index.html", "Latest"), ("archive.html", "Archive"), ("lab.html", "Lab"),
+                ("about.html", "About"), ("contacts.html", "Contact")],
+        "switch": "RU", "switch_title": "Русская версия", "back": "← Back",
+        "foot": "New issues twice a week.",
+        "legal": "The reviews are prepared from open sources with the help of the AI assistant Claude; every story links to its source. This is not investment, medical or engineering advice.",
+        "counter": "Yandex Metrica", "counter_t": "Views today",
+        "read": "Read the issue →", "kicker": "News twice a week",
+        "h1": "Science and industry, <span>week by week</span>",
+        "intro": "What is new in science and what plants around the world are actually deploying: short, with figures and links to the sources.",
+        "art": "Science and industry", "fresh": "Latest issues", "past": "Earlier issues",
+        "all": "Full archive →", "archive": "Archive", "archive_h1": "Archive by week",
+        "lab": "Lab", "lab_text": "Our AI research: a reliability indicator for neural network answers and continuous work by AI agents. What we test, how, and what comes out of it.",
+        "open": "Open →", "home_title": "science and industry, week by week",
+    },
+}
+FRESH = 4   # сколько последних выпусков показывать карточками на главной
 
 # ---------------------------------------------------------------- очистка
 
 DROP_SECTIONS = re.compile(
     r"^(Возможност|Деньги|Книги и статьи|Индекс скачанных|Что почитать|"
-    r"Библиотек|В библиотеку|Для Дениса|Личное)", re.I)
+    r"Библиотек|В библиотеку|Для Дениса|Личное|"
+    r"Opportunit|Money|Library|Books and)", re.I)
 DROP_PARAGRAPH = re.compile(
     r"Копатыч|Пробел библиотеки|claude\.ai|D:\\\\|D:\\|darkstar|Из библиотеки|"
-    r"Сплитекс|Глоботэк|Фобос|МС Сервис|Денис", re.I)
+    r"Сплитекс|Глоботэк|Фобос|МС Сервис|Денис|"
+    r"Kopatych|Splitex|Globotek|Indasoft|Innostage|\\bDenis\\b", re.I)
 DROP_SENTENCE = re.compile(
     r"\b(тво[йеёия]\w*|ваш\w*|вам|вас|тебе|тебя)\b", re.I)
 INLINE_CLEAN = [
@@ -51,20 +99,24 @@ def split_blocks(text):
     return re.split(r"\n\s*\n", text.strip())
 
 
-def clean_sentences(block):
-    """Убрать предложения с обращением на «ты/вы» (кроме таблиц и списков ссылок)."""
-    if block.lstrip().startswith("|"):
-        return block
-    parts = re.split(r"(?<=[.!?])\s+", block)
+def clean_line(line):
+    if line.lstrip().startswith("|"):
+        return line
     kept = []
-    for p in parts:
+    for p in re.split(r"(?<=[.!?])\s+", line):
         if DROP_SENTENCE.search(p):
             label = re.match(r"^(\s*(?:- )?\*\*[^*]+\*\*)", p)
             if label and not kept:
                 kept.append(label.group(1))   # сохранить жирную подпись абзаца
             continue
         kept.append(p)
-    return " ".join(kept).strip()
+    return " ".join(kept).rstrip()
+
+
+def clean_sentences(block):
+    """Убрать предложения с обращением на «ты/вы». Построчно, чтобы не склеивать пункты списков."""
+    lines = [clean_line(l) for l in block.splitlines()]
+    return "\n".join(l for l in lines if l.strip() not in ("", "-")).strip()
 
 
 def sanitize(md):
@@ -104,12 +156,13 @@ def sanitize(md):
             out.append(b)
     text = "\n\n".join(out) + "\n"
     # экранированные бэкслеши экспорта
-    text = text.replace("\\\\", "\\")
+    text = text.replace("\\\\", "\\").replace("\\~", "~")
     return text
 
 
 LEAK = re.compile(r"Денис|@Denis|Сплитекс|Глоботэк|Фобос|МС Сервис|Полюс\b|Росатом|"
-                  r"Копатыч|библиотек|claude\.ai|D:\\|твое|твоей|твоём|ваш", re.I)
+                  r"Копатыч|библиотек|claude\.ai|D:\\|твое|твоей|твоём|ваш|"
+                  r"Kopatych|Splitex|Globotek|Indasoft|Innostage|\bDenis\b", re.I)
 
 
 def check_leaks(name, text):
@@ -119,7 +172,7 @@ def check_leaks(name, text):
 
 # ---------------------------------------------------------------- данные
 
-def parse_issue(path):
+def parse_issue(path, lang):
     m = re.match(r"(nauka|prom)-(\d{4}-\d{2}-\d{2})\.md$", path.name)
     if not m:
         return None
@@ -127,15 +180,15 @@ def parse_issue(path):
     raw = path.read_text(encoding="utf-8")
     text = sanitize(raw)
     title_m = re.search(r"^# (.+)$", text, re.M)
-    title = title_m.group(1).strip() if title_m else RUBRICS[rubric]["name"]
+    title = title_m.group(1).strip() if title_m else RUBRICS[rubric][lang]["name"]
     body = re.sub(r"^# .+\n", "", text, count=1, flags=re.M)
     lead = extract_lead(body)
-    # неделя = ближайшее воскресенье не позже даты (+1 день допуска)
-    week_end = d - dt.timedelta(days=(d.weekday() + 1) % 7)
+    # неделя = пн–вс; выпуск понедельника относится к прошедшей неделе
+    week_end = d - dt.timedelta(days=1) if d.weekday() == 0 else d + dt.timedelta(days=6 - d.weekday())
     return {
         "rubric": rubric, "date": d, "week_end": week_end, "title": title,
         "body_md": body, "lead": lead, "slug": f"{d.isoformat()}-{rubric}",
-        "src": path.name,
+        "src": path.name, "lang": lang,
     }
 
 
@@ -144,13 +197,13 @@ def extract_lead(body):
     blocks = split_blocks(body)
     for i, b in enumerate(blocks):
         s = b.strip()
-        if s.startswith("## ") and "главн" in s.lower():
+        if s.startswith("## ") and re.search("главн|takeaway", s, re.I):
             for nb in blocks[i + 1:]:
                 t = nb.strip()
                 if t and not t.startswith(("#", "|", "-")):
                     return plain(t)
-        if s.startswith("**Главный вывод"):
-            return plain(re.sub(r"^\*\*Главный вывод\.?\*\*\s*", "", s))
+        if re.match(r"\*\*(Главный вывод|The main takeaway)", s):
+            return plain(re.sub(r"^\*\*[^*]+\*\*\s*", "", s))
     for b in blocks:
         t = b.strip()
         if t and not t.startswith(("#", "|", "-")):
@@ -164,13 +217,14 @@ def plain(t):
     return t.strip()
 
 
-def ru_date(d):
-    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+def fmt_date(d, lang):
+    m = MONTHS[lang][d.month - 1]
+    return f"{d.day} {m} {d.year}" if lang == "ru" else f"{m} {d.day}, {d.year}"
 
 
 # ---------------------------------------------------------------- HTML
 
-HERO_SVG = """<svg class="hero-art" viewBox="0 0 720 220" role="img" aria-label="Наука и промышленность" xmlns="http://www.w3.org/2000/svg">
+HERO_SVG = """<svg class="hero-art" viewBox="0 0 720 220" role="img" aria-label="{art}" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <radialGradient id="pl" cx="35%" cy="35%"><stop offset="0" stop-color="#8be6f2"/><stop offset="1" stop-color="#1f7a8c"/></radialGradient>
  <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ffd84a"/></linearGradient>
@@ -209,43 +263,63 @@ HERO_SVG = """<svg class="hero-art" viewBox="0 0 720 220" role="img" aria-label=
 ICONS = {
  "nauka": '<svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>',
  "prom": '<svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M3 28 V15 L10 19 V15 L17 19 V15 L24 19 V6 H28 V28 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="8" y="22" width="3" height="3" fill="currentColor"/><rect x="15" y="22" width="3" height="3" fill="currentColor"/><rect x="22" y="22" width="3" height="3" fill="currentColor"/></svg>',
+ "lab": '<svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M12 4 H20 M13 4 V13 L6 26 C5 28 6 29 8 29 H24 C26 29 27 28 26 26 L19 13 V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21 H23" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="24.5" r="1.4" fill="currentColor"/><circle cx="18.5" cy="23" r="1" fill="currentColor"/></svg>',
 }
 
 
-def counter_snippet():
+def counter_snippet(lang):
     mid = str(CONFIG.get("yandex_metrika_id") or "").strip()
     if not mid.isdigit():
         return "", ""
-    head = f"""<script type="text/javascript">
-(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};
-m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){{if(document.scripts[j].src===r)return;}}
-k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})
-(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
-ym({mid},"init",{{clickmap:true,trackLinks:true,accurateTrackBounce:true}});
-</script><noscript><div><img src="https://mc.yandex.ru/watch/{mid}" style="position:absolute;left:-9999px;" alt=""></div></noscript>"""
-    badge = (f'<a class="counter" href="https://metrika.yandex.ru/stat/?id={mid}&amp;from=informer" '
-             f'target="_blank" rel="nofollow"><img src="https://informer.yandex.ru/informer/{mid}/3_1_FFFFFFFF_EFEFEFFF_0_pageviews" '
-             f'style="width:88px;height:31px;border:0" alt="Яндекс.Метрика" title="Просмотры за сегодня"></a>')
+    head = """<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=MID', 'ym');
+
+    ym(MID, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/MID" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->""".replace("MID", mid)
+    badge = (f'<a class="counter" href="https://metrika.yandex.ru/stat/?id={mid}&amp;from=informer" target="_blank" rel="nofollow">'
+             f'<img src="https://informer.yandex.ru/informer/{mid}/3_1_FFFFFFFF_EFEFEFFF_0_pageviews" style="width:88px;height:31px;border:0" '
+             f'alt="{TXT[lang]["counter"]}" title="{TXT[lang]["counter_t"]}" onerror="this.parentNode.style.display=\'none\'"></a>')
     return head, badge
 
 
-def page(title, content, rel="", description=""):
-    head_counter, badge = counter_snippet()
+def page(lang, path, title, content, description="", twin=True):
+    """path — путь страницы внутри языковой версии, например issues/x.html.
+    twin=False: перевода этой страницы нет, переключатель ведёт на главную другого языка."""
+    t = TXT[lang]
+    other = "en" if lang == "ru" else "ru"
+    rel = "../" * path.count("/")                      # до корня языковой версии
+    base = rel + ("../" if lang == "en" else "")       # до корня сайта (стили, картинки)
+    target = path if twin else "index.html"
+    switch = f"{base}{'en/' if other == 'en' else ''}{target}"
     site = html.escape(CONFIG["site_name"])
-    desc = html.escape(description or CONFIG["tagline"])
+    root = f"https://{CONFIG['domain']}/"
+    desc = html.escape(html.unescape(description or t["tagline"]), quote=True)
+    head_counter, badge = counter_snippet(lang)
+    alt = ""
+    if twin:
+        alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{root}{"en/" if l == "en" else ""}{path}">\n' for l in LANGS)
+    nav = "\n".join(f'      <a href="{rel}{h}">{n}</a>' for h, n in t["nav"])
+    ttl = html.escape(title)
     return f"""<!DOCTYPE html>
-<html lang="ru">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
-<meta name="claude:search" content="DenNews — сайт с еженедельными обзорами науки и промышленности: свежая неделя на главной и архив по неделям. Карточки рубрик, тематическая иллюстрация с атомом, ДНК и заводскими колоннами, страницы выпусков с источниками.">
+<title>{ttl}</title>
 <meta name="description" content="{desc}">
-<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:title" content="{ttl}">
 <meta property="og:description" content="{desc}">
 <meta property="og:site_name" content="{site}">
-<link rel="stylesheet" href="{rel}style.css">
-<link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
+{alt}<link rel="stylesheet" href="{base}style.css">
+<link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
 {head_counter}
 </head>
 <body>
@@ -253,10 +327,9 @@ def page(title, content, rel="", description=""):
   <div class="wrap top-in">
     <a class="logo" href="{rel}index.html"><span class="logo-d">Den</span>News</a>
     <nav>
-      <a href="{rel}index.html">Свежее</a>
-      <a href="{rel}archive.html">Архив</a>
-      <a href="{rel}about.html">О проекте</a>
+{nav}
     </nav>
+    <a class="lang" href="{switch}" hreflang="{other}" lang="{other}" title="{t['switch_title']}">{t['switch']}</a>
   </div>
 </header>
 <main class="wrap">
@@ -264,8 +337,8 @@ def page(title, content, rel="", description=""):
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <p>{site} — {html.escape(CONFIG["tagline"])}. Выпуски выходят по выходным.</p>
-    <p class="muted">Обзоры готовятся с помощью ИИ-ассистента Claude по открытым источникам; у каждой новости есть ссылка на первоисточник. Это не инвестиционная, медицинская или инженерная рекомендация.</p>
+    <p>{site} — {html.escape(t["tagline"])}. {t["foot"]}</p>
+    <p class="muted">{t["legal"]}</p>
     {badge}
   </div>
 </footer>
@@ -274,10 +347,21 @@ def page(title, content, rel="", description=""):
 """
 
 
-def render_issue(it, prev_it, next_it):
+def write(lang, path, text):
+    f = OUT / ("en" if lang == "en" else "") / path
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text, encoding="utf-8")
+
+
+BACK = ('<a class="back" href="../index.html" onclick="if(document.referrer&&document.referrer.indexOf(location.host)!==-1)'
+        '{{history.back();return false}}">{}</a>')
+
+
+def render_issue(it, prev_it, next_it, twin):
+    lang = it["lang"]
+    quotes = {"left-double-quote": "«", "right-double-quote": "»"} if lang == "ru" else {}
     md = markdown.Markdown(extensions=["tables", "sane_lists", "smarty"],
-                           extension_configs={"smarty": {"substitutions": {
-                               "left-double-quote": "«", "right-double-quote": "»"}}})
+                           extension_configs={"smarty": {"substitutions": quotes}})
     body = md.convert(it["body_md"])
     body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body)
     r = RUBRICS[it["rubric"]]
@@ -288,16 +372,17 @@ def render_issue(it, prev_it, next_it):
         nav.append(f'<a class="next" href="{next_it["slug"]}.html">{html.escape(next_it["title"])} →</a>')
     content = f"""
 <article class="issue {r['color']}">
+  {BACK.format(TXT[lang]["back"])}
   <header class="issue-head {r['color']}">
     <span class="head-ico">{ICONS[it['rubric']]}</span>
-    <p class="kicker light">{r['short']} · {ru_date(it['date'])}</p>
+    <p class="kicker light">{r[lang]['short']} · {fmt_date(it['date'], lang)}</p>
     <h1>{html.escape(it['title'])}</h1>
   </header>
   <div class="prose">{body}</div>
   <nav class="pager">{''.join(nav)}</nav>
 </article>"""
-    return page(f"{it['title']} — {CONFIG['site_name']}", content, rel="../",
-                description=it["lead"][:200])
+    return page(lang, f"issues/{it['slug']}.html", f"{it['title']} — {CONFIG['site_name']}", content,
+                description=it["lead"][:200], twin=twin)
 
 
 def short_lead(t, n=300):
@@ -308,15 +393,14 @@ def short_lead(t, n=300):
     return (cut[:end + 1] if end > 120 else cut.rsplit(" ", 1)[0] + "…")
 
 
-def card(it, rel=""):
-    r = RUBRICS[it["rubric"]]
-    lead = html.escape(short_lead(it["lead"]))
-    return f"""<a class="card {r['color']}" href="{rel}issues/{it['slug']}.html">
+def card(it):
+    lang, r = it["lang"], RUBRICS[it["rubric"]]
+    return f"""<a class="card {r['color']}" href="issues/{it['slug']}.html">
   <span class="card-ico {r['color']}">{ICONS[it['rubric']]}</span>
-  <span class="kicker {r['color']}">{r['short']}</span>
+  <span class="kicker {r['color']}">{r[lang]['short']}</span>
   <h3>{html.escape(it['title'])}</h3>
-  <p>{lead}</p>
-  <span class="more">Читать выпуск →</span>
+  <p>{html.escape(short_lead(it["lead"]))}</p>
+  <span class="more">{TXT[lang]["read"]}</span>
 </a>"""
 
 
@@ -325,108 +409,120 @@ def weeks(issues):
     for it in issues:
         by.setdefault(it["week_end"], []).append(it)
     for k in by:
-        by[k].sort(key=lambda x: list(RUBRICS).index(x["rubric"]))
+        by[k].sort(key=lambda x: (x["date"], x["rubric"]), reverse=True)
     return sorted(by.items(), key=lambda kv: kv[0], reverse=True)
 
 
-def week_label(end):
+def week_label(end, lang):
     start = end - dt.timedelta(days=6)
-    if start.month == end.month:
-        return f"{start.day}–{end.day} {MONTHS[end.month - 1]} {end.year}"
-    return f"{start.day} {MONTHS[start.month - 1]} – {end.day} {MONTHS[end.month - 1]} {end.year}"
+    a, b = MONTHS[lang][start.month - 1], MONTHS[lang][end.month - 1]
+    y = f" {start.year}" if start.year != end.year else ""
+    if lang == "ru":
+        return f"{start.day}–{end.day} {b} {end.year}" if a == b else f"{start.day} {a}{y} – {end.day} {b} {end.year}"
+    y = f", {start.year}" if y else ""
+    return f"{b} {start.day}–{end.day}, {end.year}" if a == b else f"{a} {start.day}{y} – {b} {end.day}, {end.year}"
 
 
-def render_index(issues):
-    ws = weeks(issues)
-    latest_end, latest = ws[0]
-    cards = "\n".join(card(it) for it in latest)
-    recent = ""
-    for end, its in ws[1:5]:
-        links = " · ".join(f'<a href="issues/{it["slug"]}.html">{RUBRICS[it["rubric"]]["short"]}</a>' for it in its)
-        recent += f'<li><span>{week_label(end)}</span> {links}</li>\n'
+def render_index(issues, lang):
+    t = TXT[lang]
+    last = sorted(issues, key=lambda x: (x["date"], x["rubric"] == "nauka"), reverse=True)
+    cards = "\n".join(card(it) for it in last[:FRESH])
+    recent = "".join(
+        f'<li><span>{fmt_date(it["date"], lang)}</span> <a href="issues/{it["slug"]}.html">{RUBRICS[it["rubric"]][lang]["short"]}</a></li>\n'
+        for it in last[FRESH:FRESH + 8])
+    past = f'<h2>{t["past"]}</h2>\n  <ul class="weeks">{recent}</ul>\n  ' if recent else ""
     content = f"""
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-kicker">Еженедельный обзор</p>
-    <h1>Наука и промышленность <span>за неделю</span></h1>
-    <p>Что нового в науке и что реально внедряют на заводах мира — коротко, с цифрами и ссылками на первоисточники.</p>
+    <p class="hero-kicker">{t["kicker"]}</p>
+    <h1>{t["h1"]}</h1>
+    <p>{t["intro"]}</p>
   </div>
-  {HERO_SVG}
+  {HERO_SVG.replace("{art}", t["art"])}
 </section>
 <section>
-  <h2 class="week">Неделя {week_label(latest_end)}</h2>
+  <h2 class="week">{t["fresh"]}</h2>
   <div class="cards">{cards}</div>
 </section>
+<a class="lab-teaser" href="lab.html">
+  <span class="card-ico lab">{ICONS["lab"]}</span>
+  <span class="lt-text"><b>{t["lab"]}</b><span>{t["lab_text"]}</span></span>
+  <span class="more">{t["open"]}</span>
+</a>
 <section class="recent">
-  <h2>Прошлые недели</h2>
-  <ul class="weeks">{recent}</ul>
-  <p><a href="archive.html">Весь архив →</a></p>
+  {past}<p><a href="archive.html">{t["all"]}</a></p>
 </section>"""
-    return page(f"{CONFIG['site_name']} — наука и промышленность за неделю", content)
+    return page(lang, "index.html", f"{CONFIG['site_name']} — {t['home_title']}", content)
 
 
-def render_archive(issues):
+def render_archive(issues, lang):
     rows = ""
     for end, its in weeks(issues):
         items = "".join(
-            f'<li><span class="kicker {RUBRICS[it["rubric"]]["color"]}">{ICONS[it["rubric"]]} {RUBRICS[it["rubric"]]["short"]}</span> '
+            f'<li><span class="kicker {RUBRICS[it["rubric"]]["color"]}">{ICONS[it["rubric"]]} {RUBRICS[it["rubric"]][lang]["short"]}</span> '
             f'<a href="issues/{it["slug"]}.html">{html.escape(it["title"])}</a></li>' for it in its)
-        rows += f'<section class="arch-week"><h2>{week_label(end)}</h2><ul>{items}</ul></section>\n'
-    return page(f"Архив — {CONFIG['site_name']}", f"<h1>Архив по неделям</h1>\n{rows}")
+        rows += f'<section class="arch-week"><h2>{week_label(end, lang)}</h2><ul>{items}</ul></section>\n'
+    t = TXT[lang]
+    return page(lang, "archive.html", f"{t['archive']} — {CONFIG['site_name']}", f"<h1>{t['archive_h1']}</h1>\n{rows}")
 
 
-def render_about():
-    content = f"""<article class="prose about">
-<h1>О проекте</h1>
-<p><b>{html.escape(CONFIG['site_name'])}</b> — два еженедельных обзора.</p>
-<ul>
-<li><b>Наука за неделю</b> — главные научные результаты: космология, физика, биология, медицина, ИИ. Простыми словами и с оценкой надёжности: рецензировано, препринт или пересказ.</li>
-<li><b>Промышленность за неделю</b> — новые технологии на заводах мира: нефтепереработка и нефтехимия, химия, энергетика, АСУ ТП, промышленный ИИ, роботы, кибербезопасность. У каждой новости — кто и где внедрил, эффект в цифрах и кто его заявил.</li>
-</ul>
-<p>Правило проекта: цифры приводятся только так, как они указаны в источнике, и с пометкой, кто их заявил. Догадки отделены от фактов.</p>
-<p>Обзоры готовятся с помощью ИИ-ассистента Claude (Anthropic) по открытым источникам и проверяются по ссылкам на первоисточники. Ошибки возможны — проверяйте важное по ссылкам.</p>
-</article>"""
-    return page(f"О проекте — {CONFIG['site_name']}", content)
+def render_static(f, lang):
+    """Постоянная страница из _pages/<lang>/: первые строки — title и description."""
+    raw = f.read_text(encoding="utf-8")
+    meta = dict(re.findall(r"<!-- (title|description): (.*?) -->", raw))
+    body = re.sub(r"<!-- (title|description): .*? -->\n", "", raw)
+    path = f.relative_to(PAGES / lang).as_posix()
+    if lang == "en":                                   # картинки лежат в корне сайта
+        body = body.replace('src="../img/', 'src="../../img/').replace('src="img/', 'src="../img/')
+    twin = (PAGES / ("en" if lang == "ru" else "ru") / path).exists()
+    return path, page(lang, path, f"{meta['title']} — {CONFIG['site_name']}", body, meta.get("description", ""), twin)
 
 
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b4f8a"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" font-weight="700" text-anchor="middle" fill="#ffffff">D</text></svg>"""
 
 
-def main():
-    issues = [p for p in (parse_issue(f) for f in sorted(SRC.glob("*.md"))) if p]
+def load(lang):
+    folder = SRC / "en" if lang == "en" else SRC
     skip = set(CONFIG.get("skip_sources", []))
-    issues = [it for it in issues if it["src"] not in skip]
+    issues = [p for p in (parse_issue(f, lang) for f in sorted(folder.glob("*.md"))) if p and p["src"] not in skip]
     issues.sort(key=lambda x: (x["date"], x["rubric"]))
+    return issues
+
+
+def main():
+    all_issues = {lang: load(lang) for lang in LANGS}
     leaks = []
-    for it in issues:
-        leaks += check_leaks(it["src"], it["body_md"])
+    for lang in LANGS:
+        for it in all_issues[lang]:
+            leaks += check_leaks(f"{lang}/{it['src']}", it["body_md"])
     if leaks:
         print("ВНИМАНИЕ: возможные личные данные:", file=sys.stderr)
         for n, h in leaks:
             print(f"  {n}: {h}", file=sys.stderr)
         if "--force" not in sys.argv:
             sys.exit(2)
-    (OUT / "issues").mkdir(parents=True, exist_ok=True)
-    for f in (OUT / "issues").glob("*.html"):
-        f.unlink()
-    by_rubric = {}
-    for it in issues:
-        by_rubric.setdefault(it["rubric"], []).append(it)
-    for lst in by_rubric.values():
-        for i, it in enumerate(lst):
-            prev_it = lst[i - 1] if i > 0 else None
-            next_it = lst[i + 1] if i + 1 < len(lst) else None
-            (OUT / "issues" / f"{it['slug']}.html").write_text(
-                render_issue(it, prev_it, next_it), encoding="utf-8")
-    (OUT / "index.html").write_text(render_index(issues), encoding="utf-8")
-    (OUT / "archive.html").write_text(render_archive(issues), encoding="utf-8")
-    (OUT / "about.html").write_text(render_about(), encoding="utf-8")
-    (OUT / "style.css").write_text((ROOT / "style.css").read_text(encoding="utf-8"), encoding="utf-8")
+    ru, en = ({it["src"] for it in all_issues[l]} for l in LANGS)
+    if ru ^ en:
+        print("ВНИМАНИЕ: нет пары на другом языке:", ", ".join(sorted(ru ^ en)), file=sys.stderr)
+    for lang in LANGS:
+        issues = all_issues[lang]
+        old = OUT / ("en" if lang == "en" else "") / "issues"
+        for f in old.glob("*.html"):
+            f.unlink()
+        for rubric in RUBRICS:
+            lst = [it for it in issues if it["rubric"] == rubric]
+            for i, it in enumerate(lst):
+                write(lang, f"issues/{it['slug']}.html", render_issue(
+                    it, lst[i - 1] if i else None, lst[i + 1] if i + 1 < len(lst) else None,
+                    twin=it["src"] in ru & en))
+        write(lang, "index.html", render_index(issues, lang))
+        write(lang, "archive.html", render_archive(issues, lang))
+        for f in sorted((PAGES / lang).rglob("*.html")):
+            path, text = render_static(f, lang)
+            write(lang, path, text)
     (OUT / "favicon.svg").write_text(FAVICON, encoding="utf-8")
-    (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    if CONFIG.get("domain"):
-        (OUT / "CNAME").write_text(CONFIG["domain"].strip() + "\n", encoding="utf-8")
-    print(f"Собрано выпусков: {len(issues)}; недель: {len(weeks(issues))}")
+    (OUT / "CNAME").write_text(CONFIG["domain"].strip() + "\n", encoding="utf-8")
+    print(f"Собрано выпусков: русских {len(ru)}, английских {len(en)}")
 
 
 if __name__ == "__main__":

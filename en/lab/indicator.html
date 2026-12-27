@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Reliability Indicator — DenNews</title>
+<meta name="description" content="The goal: a speedometer next to a neural network&#x27;s answer that shows how far the answer can be trusted. Green: you can trust it. Yellow: probably right, but double-check. Red: probably wrong. Gray: it cannot be known.">
+<meta property="og:title" content="AI Reliability Indicator — DenNews">
+<meta property="og:description" content="The goal: a speedometer next to a neural network&#x27;s answer that shows how far the answer can be trusted. Green: you can trust it. Yellow: probably right, but double-check. Red: probably wrong. Gray: it cannot be known.">
+<meta property="og:site_name" content="DenNews">
+<link rel="alternate" hreflang="ru" href="https://dennews.ru/lab/indicator.html">
+<link rel="alternate" hreflang="en" href="https://dennews.ru/en/lab/indicator.html">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116011488', 'ym');
+
+    ym(116011488, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/116011488" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../index.html"><span class="logo-d">Den</span>News</a>
+    <nav>
+      <a href="../index.html">Latest</a>
+      <a href="../archive.html">Archive</a>
+      <a href="../lab.html">Lab</a>
+      <a href="../about.html">About</a>
+      <a href="../contacts.html">Contact</a>
+    </nav>
+    <a class="lang" href="../../lab/indicator.html" hreflang="ru" lang="ru" title="Русская версия">RU</a>
+  </div>
+</header>
+<main class="wrap">
+<article class="issue lab">
+  <a class="back" href="../lab.html" onclick="if(document.referrer&&document.referrer.indexOf(location.host)!==-1){history.back();return false}">← Back</a>
+  <header class="issue-head lab">
+    <span class="head-ico"><svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M12 4 H20 M13 4 V13 L6 26 C5 28 6 29 8 29 H24 C26 29 27 28 26 26 L19 13 V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21 H23" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="24.5" r="1.4" fill="currentColor"/><circle cx="18.5" cy="23" r="1" fill="currentColor"/></svg></span>
+    <p class="kicker light">Lab</p>
+    <h1>AI Reliability Indicator</h1>
+  </header>
+  <img class="cover" src="../../img/indicator.jpg" alt="" loading="lazy">
+  <div class="prose"><p><strong>The goal:</strong> to show a “speedometer” next to a neural network’s answer that tells you how far the answer can be trusted. There are four colors: <strong>green</strong>, you can trust it; <strong>yellow</strong>, probably right, but double-check; <strong>red</strong>, probably wrong; <strong>gray</strong>, the question cannot be answered without more data and the network is guessing.</p>
+<blockquote>
+<p><strong>The main result so far.</strong> When 9 different neural networks agreed unanimously on a question about a known fact, they were right in 54 cases out of 54. But if the mistake sits in the source document, all the models repeat it in chorus, so voting alone is not enough.</p>
+</blockquote>
+<h2>How the device works</h2>
+<figure class="diagram">
+<svg viewBox="0 0 760 300" role="img" aria-label="Diagram of the reliability indicator" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#566170"/></marker></defs>
+<g font-size="13" fill="#10131a">
+<rect x="10" y="40" width="150" height="70" rx="10" fill="#eef4fb" stroke="#0b4f8a"/>
+<text x="85" y="68" text-anchor="middle" font-weight="700">Network’s answer</text>
+<text x="85" y="88" text-anchor="middle" font-size="11.5">ChatGPT, GigaChat…</text>
+<rect x="10" y="170" width="150" height="70" rx="10" fill="#eef4fb" stroke="#0b4f8a"/>
+<text x="85" y="198" text-anchor="middle" font-weight="700">“Check” button</text>
+<text x="85" y="218" text-anchor="middle" font-size="11.5">browser extension</text>
+<rect x="210" y="105" width="150" height="70" rx="10" fill="#ffffff" stroke="#10131a"/>
+<text x="285" y="133" text-anchor="middle" font-weight="700">Main claims</text>
+<text x="285" y="153" text-anchor="middle" font-size="11.5">1–3 from the answer</text>
+<rect x="400" y="10" width="190" height="56" rx="10" fill="#fff" stroke="#0b4f8a"/>
+<text x="495" y="34" text-anchor="middle" font-weight="700">S1. Voting</text>
+<text x="495" y="52" text-anchor="middle" font-size="11.5">3 models of different types</text>
+<rect x="400" y="78" width="190" height="56" rx="10" fill="#fff" stroke="#0b4f8a"/>
+<text x="495" y="102" text-anchor="middle" font-weight="700">S2. Direct and reverse</text>
+<text x="495" y="120" text-anchor="middle" font-size="11.5">sees what is not known</text>
+<rect x="400" y="146" width="190" height="56" rx="10" fill="#fff" stroke="#0b4f8a"/>
+<text x="495" y="170" text-anchor="middle" font-weight="700">S3. Disputability</text>
+<text x="495" y="188" text-anchor="middle" font-size="11.5">depends on interpretation?</text>
+<rect x="400" y="214" width="190" height="56" rx="10" fill="#fff" stroke="#0b4f8a"/>
+<text x="495" y="238" text-anchor="middle" font-weight="700">S4. Source check</text>
+<text x="495" y="256" text-anchor="middle" font-size="11.5">catches altered data</text>
+<rect x="625" y="95" width="125" height="90" rx="10" fill="#fff8f8" stroke="#c1121f"/>
+<text x="687" y="122" text-anchor="middle" font-weight="700">Weakest link</text>
+<text x="687" y="140" text-anchor="middle" font-size="11.5">green only if</text>
+<text x="687" y="155" text-anchor="middle" font-size="11.5">all 4 are clear</text>
+<circle cx="652" cy="170" r="6" fill="#2a9d55"/><circle cx="672" cy="170" r="6" fill="#e9c46a"/><circle cx="692" cy="170" r="6" fill="#c1121f"/><circle cx="712" cy="170" r="6" fill="#9aa3ad"/>
+</g>
+<g stroke="#566170" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+<path d="M85 110 V165"/><path d="M160 205 C190 205 190 150 207 145"/>
+<path d="M360 140 C380 140 380 38 397 38"/><path d="M360 140 C380 140 380 106 397 106"/>
+<path d="M360 140 C380 140 380 174 397 174"/><path d="M360 140 C380 140 380 242 397 242"/>
+<path d="M590 38 C610 38 605 120 622 125"/><path d="M590 106 C605 106 605 130 622 132"/>
+<path d="M590 174 C605 174 605 150 622 148"/><path d="M590 242 C610 242 605 160 622 158"/>
+</g>
+<text x="380" y="292" text-anchor="middle" font-size="11.5" fill="#566170" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif">The whole check runs on your own computer with small open models, so no data leaves it</text>
+</svg>
+</figure>
+
+<p>A “Check” button appears under the network’s answer. The device extracts 1–3 main claims from the answer and runs them through four independent sensors. The color follows the weakest link, as in “2 out of 3” safety shutdown systems, where a single failure already cancels the “normal” state. Next to the color the device gives the reason: “the models disagreed,” “a source is needed” and so on. Every check is written to a log, which is used to calculate the quality of the device.</p>
+<h2>Why it is needed</h2>
+<p>A neural network answers in the same confident tone when it is right and when it is making things up. For a letter or a translation this is tolerable. For an engineer, a lawyer or a financier it is not: a wrong figure from an equipment data sheet or a wrong reference to a regulation is expensive. A person cannot double-check everything, but can double-check what the device points to.</p>
+<h2>How we tested it</h2>
+<p>In late 2026 we ran a series of 18 experiments. The answers came from 9 models: ChatGPT, Claude, Grok, Gemini, Qwen, Kimi, DeepSeek, Mistral and Alice. The calibration run used 100 questions of six kinds: facts, calculations, multi-step problems, questions about documents, disputed questions and questions whose answer cannot be known.</p>
+<p>The rules we followed:</p>
+<ol>
+<li><strong>Failure defined in advance.</strong> Before each run we wrote down which result would count as a failure of the idea. This protects against the temptation to fit the conclusions.</li>
+<li><strong>One question, one clean chat.</strong> The model does not see neighboring wordings and does not adjust its answers.</li>
+<li><strong>A short answer:</strong> “yes,” “no” or “I don’t know.” The answers are easy to compare, and “I don’t know” gives the model an honest way out.</li>
+<li><strong>The correct answer is known in advance</strong> and comes from a primary source, not from a neural network.</li>
+</ol>
+<h2>What we established</h2>
+<ul>
+<li><strong>Voting works when the question is about a known fact.</strong> Reference data, calculations, multi-step problems: with a 9:0 vote, all 54 answers were correct. At 8:1 the majority is right in 80% of cases, at 7:2 in 71%, and at 6:3 or closer in 62%.</li>
+<li><strong>Loners make the mistakes.</strong> When the models disagreed about a known fact, the one left in the minority was almost always wrong.</li>
+<li><strong>Voting is blind to a shared false source.</strong> If the mistake is in the document, all the models repeat it in chorus. On questions about documents, a 9:0 vote was correct in only 7 cases out of 14.</li>
+<li><strong>Diversity is worth more than numbers.</strong> A model with different “habits” gives the device more than one more similar model. The best trios (60 out of 60 correct on known facts) are ChatGPT + Claude + Grok, ChatGPT + Claude + Qwen, and Claude + Grok + Kimi.</li>
+<li><strong>Models can see what they do not know if asked the right way.</strong> With a question and its reverse in separate chats, there were 0% false alarms, and every pair of unanswerable questions was caught.</li>
+<li><strong>Models know narrow industry facts.</strong> Modbus and OPC UA ports, PROFIBUS and Foundation Fieldbus speeds, SIL, NAMUR NE 43, HART, IP67: 40 out of 40 correct for ChatGPT and Claude.</li>
+<li><strong>The real blind spot is disputed questions.</strong> Is SCADA part of a process control system? Which mountain is the highest in Europe? The model picks one interpretation and stands by it with confidence. That is why a separate disputability sensor is needed.</li>
+</ul>
+<h2>Calibrating the speedometer</h2>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>When it lights up</th>
+<th>How often it is right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green</td>
+<td>9:0 on a question about a known fact</td>
+<td>54 out of 54</td>
+</tr>
+<tr>
+<td>Yellow</td>
+<td>8:1 or 7:2; a question about sources until their independence is checked</td>
+<td>71–80%</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>6:3 or closer</td>
+<td>62%</td>
+</tr>
+<tr>
+<td>Gray</td>
+<td>the answer cannot be known</td>
+<td>no percentage: agreement rests on habit, not on knowledge</td>
+</tr>
+</tbody>
+</table>
+<h2>Experiment log</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Experiment</th>
+<th>What we tested</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dec 24, 2026</td>
+<td>18. Our own subject area</td>
+<td>The sensors on industrial automation questions</td>
+<td>Facts: 40 out of 40 correct; of two disputed pairs, one was caught (safety systems) and the other was not (SCADA)</td>
+</tr>
+<tr>
+<td>Dec 24, 2026</td>
+<td>17. Questions that only seem obvious</td>
+<td>Whether the sensor catches mistakes where models make them</td>
+<td>Exact thresholds did not fool the models (32 out of 32); disputed questions are a blind spot: 1 pair out of 4 was caught</td>
+</tr>
+<tr>
+<td>Dec 24, 2026</td>
+<td>16. Direct and reverse in separate chats</td>
+<td>Whether the unknowns sensor works without a hint from the second wording</td>
+<td>Yes: 0% false gray, and 8 out of 8 pairs of unanswerable questions caught</td>
+</tr>
+<tr>
+<td>Dec 13, 2026</td>
+<td>15. Calibration</td>
+<td>100 questions of six kinds, 9 models</td>
+<td>9:0 on known facts: 54 out of 54 correct; on documents: 7 out of 14</td>
+</tr>
+<tr>
+<td>Dec 13, 2026</td>
+<td>14. A shared false source</td>
+<td>Whether voting catches altered data</td>
+<td>No: the alteration passes in chorus</td>
+</tr>
+<tr>
+<td>Dec 13, 2026</td>
+<td>13. Reversed riddles</td>
+<td>Where agreement comes from when the answer cannot be known</td>
+<td>“A habit of saying yes”; it later turned out that the wording of the question caused it</td>
+</tr>
+<tr>
+<td>Dec 13, 2026</td>
+<td>10. Eight real neural networks</td>
+<td>Whether the pointer works on real answers</td>
+<td>At 8:0, 25 out of 25 correct; in disputes of 6:2 or closer, 5 out of 10</td>
+</tr>
+<tr>
+<td>Dec 12, 2026</td>
+<td>11. Two kinds of not knowing</td>
+<td>Whether the ensemble sees “too little data” and “beyond the horizon”</td>
+<td>It sees both; it is blind only to a shared mistake in the source</td>
+</tr>
+<tr>
+<td>Dec 12, 2026</td>
+<td>9. A lamp or a scale</td>
+<td>Whether degrees of not knowing can be told apart</td>
+<td>There is no universal scale; the new measure failed</td>
+</tr>
+<tr>
+<td>Dec 12, 2026</td>
+<td>4. The observer’s horizon</td>
+<td>Whether disagreement between models predicts a mistake</td>
+<td>Works as a “trust it or not” lamp, but not as a scale</td>
+</tr>
+</tbody>
+</table>
+<p>The failed experiments (9 and 13) are kept in the log on purpose: they changed the design of the device as much as the successful ones did.</p>
+<h2>What others have done</h2>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>How it works</th>
+<th>What we took and how we differ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2303.08896" target="_blank" rel="noopener">SelfCheckGPT</a> (Cambridge, EMNLP 2023)</td>
+<td>One model is asked the same question several times; disagreement is a sign of fabrication</td>
+<td>We ask different models: a single model can confidently repeat its own mistake</td>
+</tr>
+<tr>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11186750" target="_blank" rel="noopener">Semantic entropy</a> (Oxford, Nature 2024)</td>
+<td>The spread of answers is measured by meaning, not by wording</td>
+<td>A rigorous method for one model; it catches random fabrications but not a shared mistake</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/pdf/2611.38906" target="_blank" rel="noopener">Gorbett et al., 2026</a></td>
+<td>15 models: up to 37% of the claims two models agreed on are false; this is caught with a pair of a statement and its opposite</td>
+<td>Independently confirmed our main failure and our S2 sensor</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/pdf/2607.08065v1" target="_blank" rel="noopener">Ding, 2026</a></td>
+<td>On very hard questions, a model’s strong agreement with itself is wrong in 48% of cases</td>
+<td>That is why we do not yet promise green on complex engineering calculations</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.22512" target="_blank" rel="noopener">Hossain et al., 2026</a></td>
+<td>The mistakes of 10 judge models are correlated: together they are worth about 3.5 independent ones</td>
+<td>An argument for three checkers of different types that do not see each other’s answers</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/cleanlab-tlm/" target="_blank" rel="noopener">Cleanlab TLM</a></td>
+<td>A commercial service: a trust score from 0 to 1 for each answer</td>
+<td>Our device works locally, and no data goes to the cloud</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vectara/hallucination-leaderboard" target="_blank" rel="noopener">Vectara HHEM</a></td>
+<td>A small model checks the answer against the source document</td>
+<td>We use the same class of solution in the S4 sensor</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How our approach differs:</strong> four different sensors instead of one method; a color set by the weakest link, as in safety shutdown systems; checking with small open models on your own computer; questions from industrial automation and in Russian; failure criteria written down in advance.</p>
+<h2>Limitations we state openly</h2>
+<ul>
+<li>The samples are still small, there is one answer from each model per question, and the correct answers were set by the author of the questions.</li>
+<li>All the figures come from large models in a browser, while the checkers in the product are small local models. They make mistakes more often, so the thresholds will be rechecked at stage 4.</li>
+<li>Known blind spots: one interpretation shared by all the models, a mistake in the only source, a mistake in the middle of a long calculation.</li>
+</ul>
+<h2>Stages</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What “done” means</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Basic experiments</td>
+<td>It is clear what each sensor catches and where it is blind</td>
+<td>Done December 24, 2026</td>
+</tr>
+<tr>
+<td>2. Method v1</td>
+<td>Rules: which sensors are used and how they produce a color</td>
+<td>Done December 26, 2026, and frozen</td>
+</tr>
+<tr>
+<td>3. First product</td>
+<td>A browser extension and a local checking module</td>
+<td>In progress, about 15%</td>
+</tr>
+<tr>
+<td>4. Product test</td>
+<td>About 150 fresh questions, at least 60 of them green; the goal is at least 95% correct among green and no more than 10% false red</td>
+<td>February 2027</td>
+</tr>
+<tr>
+<td>5. Improvements</td>
+<td>Convenience, speed, reliability, only on a working product</td>
+<td>After stage 4</td>
+</tr>
+</tbody>
+</table>
+<p>A rule against getting carried away with experiments: we run a new one only if its outcome changes the design of the device.</p>
+<h2>Who it is for</h2>
+<p>For companies that are bringing AI into their work and want to know which of its answers can be trusted: engineering departments, manufacturing, lawyers, finance, public procurement. We can build such an indicator for your tasks and data, including entirely inside your own network, without external clouds.</p></div>
+  <a class="contact-teaser" href="../contacts.html"><b>Want to work together?</b><span>A reliability indicator for your tasks, AI in industry, joint pilots</span><span class="more">Contact →</span></a>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>DenNews — science and industry, week by week. New issues twice a week.</p>
+    <p class="muted">The reviews are prepared from open sources with the help of the AI assistant Claude; every story links to its source. This is not investment, medical or engineering advice.</p>
+    <a class="counter" href="https://metrika.yandex.ru/stat/?id=116011488&amp;from=informer" target="_blank" rel="nofollow"><img src="https://informer.yandex.ru/informer/116011488/3_1_FFFFFFFF_EFEFEFFF_0_pageviews" style="width:88px;height:31px;border:0" alt="Yandex Metrica" title="Views today" onerror="this.parentNode.style.display='none'"></a>
+  </div>
+</footer>
+</body>
+</html>

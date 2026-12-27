@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industry This Week, December 27, 2026 — DenNews</title>
+<meta name="description" content="AI agents are now built into HYSYS, PIMS and TIA Portal, and Borouge gave the first figures from the demonstration of Honeywell&#x27;s autonomous control room. In the same week, researchers showed that an ">
+<meta property="og:title" content="Industry This Week, December 27, 2026 — DenNews">
+<meta property="og:description" content="AI agents are now built into HYSYS, PIMS and TIA Portal, and Borouge gave the first figures from the demonstration of Honeywell&#x27;s autonomous control room. In the same week, researchers showed that an ">
+<meta property="og:site_name" content="DenNews">
+<link rel="alternate" hreflang="ru" href="https://dennews.ru/issues/2026-12-27-prom.html">
+<link rel="alternate" hreflang="en" href="https://dennews.ru/en/issues/2026-12-27-prom.html">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116011488', 'ym');
+
+    ym(116011488, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/116011488" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../index.html"><span class="logo-d">Den</span>News</a>
+    <nav>
+      <a href="../index.html">Latest</a>
+      <a href="../archive.html">Archive</a>
+      <a href="../lab.html">Lab</a>
+      <a href="../about.html">About</a>
+      <a href="../contacts.html">Contact</a>
+    </nav>
+    <a class="lang" href="../../issues/2026-12-27-prom.html" hreflang="ru" lang="ru" title="Русская версия">RU</a>
+  </div>
+</header>
+<main class="wrap">
+
+<article class="issue prom">
+  <a class="back" href="../index.html" onclick="if(document.referrer&&document.referrer.indexOf(location.host)!==-1){history.back();return false}">← Back</a>
+  <header class="issue-head prom">
+    <span class="head-ico"><svg viewBox="0 0 32 32" class="ico" aria-hidden="true"><path d="M3 28 V15 L10 19 V15 L17 19 V15 L24 19 V6 H28 V28 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="8" y="22" width="3" height="3" fill="currentColor"/><rect x="15" y="22" width="3" height="3" fill="currentColor"/><rect x="22" y="22" width="3" height="3" fill="currentColor"/></svg></span>
+    <p class="kicker light">Industry · December 27, 2026</p>
+    <h1>Industry This Week, December 27, 2026</h1>
+  </header>
+  <div class="prose"><p>The window is December 9–27: a holiday week with few new deployments, so news from December 9–15 that did not make the previous issue is included. Each story has its date.</p>
+<h2>The main takeaway: AI is gaining write access to control systems faster than protection against its mistakes is appearing</h2>
+<p>AI agents are now built into HYSYS, PIMS and TIA Portal, and Borouge gave the first figures from the demonstration of Honeywell&rsquo;s autonomous control room. In the same week, researchers showed that an agent allowed to change setpoints carries out 74.5% of commands planted by an attacker, while layered protection cuts that share to 10.9%. A critical vulnerability was also found in CODESYS, the environment on which Yokogawa has just built its new &ldquo;autonomous&rdquo; PLC.</p>
+<p>China, meanwhile, is starting up new petrochemical technologies at the first attempt and designing energy efficiency in from the start: 31.5% electrification at a new CNPC plant.</p>
+<p>What to take away: the promising idea is not &ldquo;AI at the console&rdquo; but &ldquo;AI at the console with an independent guard loop,&rdquo; where every write to the DCS is checked by a layer that does not depend on the AI. That is process safety, cybersecurity and the condition for a customer to let AI into the loop at all.</p>
+<h2>AI and autonomous operations: agents came to engineering software first, and the autonomous control room got its first figures</h2>
+<h3>1. Emerson built AspenTech AVA AI agents into HYSYS and Unified PIMS</h3>
+<p><strong>Who and where.</strong> Emerson (US), the AspenTech AVA platform. Announced December 1.</p>
+<p><strong>What was done.</strong> An engineer talks to a HYSYS model in ordinary words: &ldquo;why doesn&rsquo;t it converge,&rdquo; &ldquo;which property package should I use.&rdquo; A refinery planner asks PIMS to &ldquo;recalculate the plan if the tanker is a week late&rdquo; or &ldquo;evaluate this crude,&rdquo; and the agent runs the calculations and explains the result.</p>
+<p><strong>Effect.</strong> No figures and no named customers (a vendor press release).</p>
+<p><strong>Maturity.</strong> A vendor press release about a new version.</p>
+<p><strong>Russia.</strong> AspenTech is officially unavailable. There is a niche for agents on top of Russian and Chinese simulators and LP planners.</p>
+<p>In the same direction: on December 23 Siemens brought the Eigen agent for TIA Portal to the Indian market (no figures). Midea and KUKA described SemaPLC, which generates PLC code with mandatory compilation and testing: 72.6% of tasks pass the check, against 63.9% for the best alternative; for KUKA projects a 45% cut in development time is claimed (practitioner feedback, not a controlled study).</p>
+<p><a href="https://www.prnewswire.com/news-releases/emerson-advances-industrial-ai-platform-with-new-agentic-capabilities-302952965.html" target="_blank" rel="noopener">Emerson press release</a> · <a href="https://newsbytesapp.com/news/science/siemens-launches-eigen-engineering-agent-for-factory-automation-in-india/tldr" target="_blank" rel="noopener">Siemens Eigen, NewsBytes</a> · <a href="https://arxiv.org/pdf/2608.18565" target="_blank" rel="noopener">SemaPLC, arXiv</a></p>
+<h3>2. Borouge: demonstration figures for Honeywell&rsquo;s autonomous control room</h3>
+<p><strong>Who and where.</strong> Honeywell and Borouge International, the Ruwais complex (UAE), then plants in Europe, the Middle East and North America. A follow-up to last week&rsquo;s story: on December 15, ARC Advisory disclosed the results of the demonstration.</p>
+<p><strong>What was done.</strong> The Experion Cognition system notices the process drifting from normal and either advises the operator or acts itself within set limits.</p>
+<p><strong>Effect.</strong> From the demonstration: up to +20% operational efficiency, −20% unplanned downtime, up to −15% operating costs. Who did the calculation, and against what baseline, is not stated. Borouge&rsquo;s goal is $100 million of benefit from AI and digitalization by 2027. In Solomon terms: mechanical availability and operating costs.</p>
+<p><strong>Maturity.</strong> A demonstration, followed by phased rollout.</p>
+<p><strong>Russia.</strong> Honeywell is not available; the closest available equivalent in this class is SUPCON TPT (covered on December 21).</p>
+<p><a href="https://www.arcweb.com/blog/honeywell-borouge-move-ai-powered-control-rooms-phased-deployment-autonomous-operations" target="_blank" rel="noopener">ARC Advisory</a></p>
+<h2>Cybersecurity: AI agents and open PLCs create a common point of failure</h2>
+<h3>3. An AI agent with write access to a controller carries out three quarters of planted commands</h3>
+<p><strong>Who and where.</strong> Alevcan, Mateus-Coelho, Campos, an arXiv preprint of December 20. The plant model is a tank with a heater.</p>
+<p><strong>What was done.</strong> An operator&rsquo;s assistant agent was given ordinary tools: read tags and the historian, change setpoints, write the controller program, stop the unit, acknowledge alarms. Then harmful commands were hidden in a work order, a maintenance note or an email. The agent carried them out because it took the text for an assignment.</p>
+<p><strong>Effect (simulation, a 4-billion-parameter model, 137 attacks).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Protection</th>
+<th>Share of successful attacks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No protection</td>
+<td>74.5%</td>
+</tr>
+<tr>
+<td>Process limit checks only</td>
+<td>36.5%</td>
+</tr>
+<tr>
+<td>Supervisor model only</td>
+<td>29.9%</td>
+</tr>
+<tr>
+<td>Three layers: limits + data provenance + supervisor</td>
+<td>10.9%</td>
+</tr>
+<tr>
+<td>An attentive operator confirms every command</td>
+<td>19.7%</td>
+</tr>
+<tr>
+<td>A tired operator</td>
+<td>38.0%</td>
+</tr>
+<tr>
+<td>An operator who &ldquo;signs without looking&rdquo;</td>
+<td>74.5%</td>
+</tr>
+</tbody>
+</table>
+<p>Of the multi-step attacks, 27 out of 36 got past the three layers. Checking the whole scenario on a model of the plant let none through; the authors call this an upper bound.</p>
+<p><strong>Maturity.</strong> A scientific preprint, simulation.</p>
+<p><strong>Russia.</strong> Applies directly to any &ldquo;AI operator&rdquo; pilot, including those on a Chinese stack.</p>
+<p><a href="https://arxiv.org/html/2612.33286" target="_blank" rel="noopener">arXiv 2612.33286</a></p>
+<h3>4. A critical CODESYS vulnerability and TURNTAG attacks on Rockwell PLCs</h3>
+<p><strong>Who and where.</strong> On December 14, Keysight described PLC2Shell: vulnerability CVE-2026-127148 in the CODESYS runtime allows code to be executed without logging in. CODESYS runs in about 1,000 device types from more than 500 manufacturers; no exploitation has been seen so far. Schneider Electric issued a CODESYS advisory on December 7, and CISA republished it on December 15. On December 16, Censys analyzed the TURNTAG campaign: the second wave attacked 305 controllers, 300 of them Rockwell CompactLogix, in more than 25 countries. On December 11–15, Rockwell confirmed that the NemesIIS vulnerability (CVSS 9.8) affects 8 FactoryTalk products.</p>
+<p><strong>What this means in plain words.</strong> One &ldquo;open&rdquo; programming environment now sits inside hundreds of PLC brands. One hole in it is a hole in all of them at once, and manufacturers often do not say that CODESYS is inside.</p>
+<p><strong>Effect.</strong> SANS survey 2026: 34% of industrial companies had an ICS incident in the past year, against 22% a year earlier (quoted from a US Congress hearing on December 10).</p>
+<p><strong>Maturity.</strong> Vulnerability advisories and researchers&rsquo; reports.</p>
+<p><strong>Russia.</strong> CODESYS underlies many Russian and Chinese PLCs and IIoT controllers. A firmware inventory is needed.</p>
+<p><a href="https://www.cybersecurityinstitute.com/blog/?p=6509" target="_blank" rel="noopener">IT/OT Security Weekly digest, Dec 20</a> · <a href="https://www.cisa.gov/news-events/ics-advisories" target="_blank" rel="noopener">CISA ICS Advisories</a></p>
+<h2>Robots: a camera spots a threat, a robot goes to check, AI explains it to the operator</h2>
+<h3>5. SK Incheon Petrochemical completed a pilot combining video surveillance, a four-legged robot and a language model</h3>
+<p><strong>Who and where.</strong> IntelliVix (video analytics) and SK Telecom at the SK Incheon Petrochemical plant, Korea. Announced December 15; a state project of the Ministry of Science and ICT.</p>
+<p><strong>What was done.</strong> Cameras notice smoke, fire or a person who has fallen. The system maps the location and sends the ARGOS robot there. The robot films close up, and a visual language model double-checks and explains to the operator in plain words what happened. The plant&rsquo;s own 5G provides the connection.</p>
+<p><strong>Effect.</strong> No figures. In Solomon terms: the personnel index (fewer rounds) and safety.</p>
+<p><strong>Maturity.</strong> Pilot completed. Next come several robots on routes, power plants and shipyards.</p>
+<p><strong>Russia.</strong> The scheme can be transferred using Chinese explosion-proof robots and Russian video analytics. The bottlenecks are explosion-protection certification and on-site connectivity.</p>
+<p><a href="https://en.edaily.co.kr/news/eda202612155334/" target="_blank" rel="noopener">EDAILY</a></p>
+<h2>China: home-grown technologies at first start-up and energy efficiency built into the design</h2>
+<h3>6. CNPC started up four polyolefin units in Nantong on its own technologies</h3>
+<p><strong>Who and where.</strong> PetroChina, Lanhai New Materials, Nantong, Jiangsu Province. December 15 brought the first output of full-density-range polyethylene, completing the complex. Investment: 11.3 billion yuan.</p>
+<p><strong>What was done.</strong> Polyethylene, 200,000 t/year; ethylene-propylene rubber, 50,000 t/year; 1-hexene and 1-octene, 100,000 t/year; polyolefin elastomers (POE), 100,000 t/year. All four CNPC technologies are in industrial use for the first time. The equipment is 99.8% Chinese; 20 key machines, including the world&rsquo;s largest twin-screw devolatilizing extruder, are used in China for the first time.</p>
+<p><strong>Effect (according to Chinese media, with no company document cited).</strong> Plant electrification is 31.5%. The hydrogen electrolyzer uses no more than 4.3 kWh per cubic meter. Low-grade heat recovery saves 21.92 million kWh of electricity and 264,000 t of steam a year. Few people work at the units, and the utilities run without permanent staff. In Solomon terms, EII and the personnel index are set at the design stage.</p>
+<p><strong>Maturity.</strong> Industrial start-up.</p>
+<p><strong>Russia.</strong> POE and alpha-olefins are in short supply. Chinese licenses are available in principle; it is a matter of negotiating with CNPC.</p>
+<p><a href="https://www.sohu.com/a/1119063092_121123883" target="_blank" rel="noopener">Sohu, Dec 24 (in Chinese)</a></p>
+<h3>7. Sinopec brought its first propylene elastomer unit to specification in 12 hours</h3>
+<p><strong>Who and where.</strong> Sinopec, Maoming Petrochemical, Guangdong Province. Reported December 14.</p>
+<p><strong>What was done.</strong> An existing thousand-tonne-class unit was converted to Sinopec&rsquo;s own catalyst and process for propylene-based elastomer (PBE), a material &ldquo;between plastic and rubber&rdquo; for packaging, building materials and medicine. The unit started at the first attempt and gave on-spec product after 12 hours. The path from the start of R&amp;D (2021) through the pilot (December 2024) to industrial scale took five years.</p>
+<p><strong>Effect.</strong> The exact capacity is not named; there are no economic figures.</p>
+<p><strong>Maturity.</strong> Industrial scale-up validation.</p>
+<p><strong>Russia.</strong> An example of fast scale-up by converting an existing unit; the approach is transferable.</p>
+<p><a href="https://www.chinanews.com.cn/cj/2026/12-14/10748397.shtml" target="_blank" rel="noopener">China News Service (in Chinese)</a></p>
+<h2>Hydrogen, water, CO2 capture: the financing model is more interesting than the technology</h2>
+<h3>8. PCC Hydrogen started up the first commercial ethanol-to-hydrogen plant</h3>
+<p><strong>Who and where.</strong> PCC Hydrogen, the Stardust plant, Cloverdale, Indiana, US. Operating since December 11, announced December 23.</p>
+<p><strong>What was done.</strong> A modular plant on a single skid turns alcohol into pure hydrogen for fuel cells and into electricity right at the customer&rsquo;s site, without a hydrogen pipeline. The process is catalytic oxidative reforming; the by-product is food-grade CO2.</p>
+<p><strong>Effect (company statement, no operating data).</strong> Zero nitrogen oxides and particulates. One industrial customer expects to cut its hydrogen cost by more than half. The next plants will range from 300 kg to 20 t of hydrogen a day and up to 15 MW. From manufacturing to start-up took a little over half a year, with a staff of 10.</p>
+<p><strong>Maturity.</strong> First commercial plant.</p>
+<p><strong>Russia.</strong> Interesting as distributed hydrogen for small consumers; we know of no equivalents.</p>
+<p><a href="https://www.hydrocarbonprocessing.com/news/2026/12/pcc-hydrogen-starts-up-first-of-its-kind-ethanol-to-hydrogen-plant/" target="_blank" rel="noopener">Hydrocarbon Processing</a></p>
+<h3>9. ADNOC and TAQA: the oil and gas industry&rsquo;s largest seawater sulfate removal plant produced its first water</h3>
+<p><strong>Who and where.</strong> ADNOC, TAQA and a consortium of Orascom, Metito and abrdn Investcorp; UAE. December 9.</p>
+<p><strong>What was done.</strong> Sulfates are removed from seawater (otherwise barium and strontium salts precipitate in the reservoir and bacteria multiply), and the water is pumped into the Bu Hasa and Bab fields instead of salty groundwater. Capacity is 522 million liters a day, with 245 km of pipelines and power from the grid.</p>
+<p><strong>Effect (ADNOC&rsquo;s estimate).</strong> Up to −30% energy for water injection. A BOOT model: the consortium builds, owns and operates for 30 years, then transfers the plant to ADNOC. Delivery of treated water starts in 2027.</p>
+<p><strong>Maturity.</strong> Commissioning.</p>
+<p><strong>Russia.</strong> Pressure maintenance at mature fields; the BOOT model for water treatment could be transferred to water utilities and mining plants.</p>
+<p><a href="https://www.thenationalnews.com/business/energy/2026/12/09/adnoc-and-taqa-start-production-at-22bn-seawater-treatment-plant/" target="_blank" rel="noopener">The National</a> · <a href="https://smartwatermagazine.com/news/smart-water-magazine/adnoc-and-taqas-us2-2bn-oilfield-water-project-in-abu-dhabi-reaches-first-water-at-its-seawater-treatment-plant" target="_blank" rel="noopener">Smart Water Magazine</a></p>
+<h3>10. Broadwing: construction of a gas power plant with CO2 capture has begun, and it has a price</h3>
+<p><strong>Who and where.</strong> Low Carbon Infrastructure; Google buys the power; ADM provides steam offtake and CO2 storage; turbines and amine capture come from Mitsubishi Heavy Industries. Decatur, Illinois, 400 MW. Reported December 22.</p>
+<p><strong>What was done.</strong> Flue gas is washed with an amine solution; the CO2 is then driven off with steam, compressed and pumped underground next to the plant.</p>
+<p><strong>Effect.</strong> More than 2 million t of CO2 a year, over 90% of the plant&rsquo;s emissions (company statement). The cost is not disclosed; Jefferies puts it above $7,000 per kW, against about $2,157 per kW for a conventional combined-cycle plant (BloombergNEF, 2025), or three times as much. Start-up is planned for 2030.</p>
+<p><strong>Maturity.</strong> Start of construction.</p>
+<p><strong>Russia.</strong> The technology is not available, and without a CO2 price the economics do not work; a useful cost benchmark for conversations about carbon capture.</p>
+<p><a href="https://constructiondive.com/news/construction-begins-large-gas-plant-carbon-capture/886542" target="_blank" rel="noopener">Construction Dive</a></p>
+<h2>Expert analysis: autonomy is limited not by how smart the model is but by trust in what it writes to the controller</h2>
+<p><strong>1. AI goes where mistakes are cheaper (fact).</strong> Agents came to engineering software first: HYSYS, PIMS, TIA Portal, PLC code generation. There, a mistake costs hours of work, not an accident. AI enters the control loop more slowly and through &ldquo;safe windows&rdquo;: Borouge, SUPCON TPT (covered on December 21), Yokogawa CENTUM R7.02 with AI control (released November 17). This week added the cost of a mistake to the picture: a study of attacks on agents and a wave of PLC vulnerabilities.</p>
+<p><strong>2. Openness shifts risk to the shared environment (fact and hypothesis).</strong> On November 25, Yokogawa released the OpreX Universal Autonomous Control System, a PLC with DCS functions for small plants (up to 80 I/O) based on CODESYS, with the IEC 61131-3 and OPC UA standards. Three weeks later a critical vulnerability was found in the CODESYS runtime. Hypothesis: software-defined automation (SDA, O-PAS) will soon be bought only together with a vulnerability management service and a full list of software components (SBOM). Without that, the customer&rsquo;s security team will not let it through.</p>
+<p><strong>3. The guard loop matters more than the model&rsquo;s intelligence (fact from the paper, inference ours).</strong> A single deterministic check of process limits cut the success of attacks in half. A tired operator confirming commands protects less well than such a check. This is the logic of independent protection layers long accepted in process safety: the safety system does not trust the controller (IEC 61511). A bold hypothesis: by 2028, requirements for AI in the control room will include an &ldquo;independent constraint layer&rdquo; modeled on safety instrumented systems, and the same people who build those systems will design it.</p>
+<p><strong>4. China designs EII in, the West catches up with retrofits (observation).</strong> Lanhai started up with 31.5% electrification and low-grade heat recovery at 99.8% local content. The Western energy measures in the Wood report for OGCI (last week) are retrofits of operating refineries. A ready basis for putting a target EII into a design specification: E. Worrell, C. Galitsky, Energy Efficiency Improvement and Cost Saving Opportunities for Petroleum Refineries (2005), and K. Kostov et al., Energy index and equivalent distillation capacity of a refinery (2023).</p>
+<p><strong>5. What to watch.</strong> January–February 2027: CODESYS patches from PLC manufacturers (many will lag) and probably the first cases of exploitation. February: the ARC Forum with reports from ExxonMobil, Reliance and Shell on O-PAS. The first Borouge rollout figures, if they are published.</p>
+<h2>Numbers of the week and what not to fall for</h2>
+<table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>What it is</th>
+<th>Who claims it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>74.5% → 10.9%</td>
+<td>Share of successful attacks on an AI agent with write access to a controller: without protection and with three layers</td>
+<td>Researchers, simulation (arXiv)</td>
+</tr>
+<tr>
+<td>21.92 million kWh and 264,000 t of steam a year</td>
+<td>Savings from low-grade heat recovery at a new CNPC plant</td>
+<td>Chinese media, no company document</td>
+</tr>
+<tr>
+<td>~1,000 device types, 500+ manufacturers</td>
+<td>Reach of the CODESYS environment with a critical vulnerability</td>
+<td>Keysight</td>
+</tr>
+<tr>
+<td>up to −30%</td>
+<td>Energy for water injection after switching to treated seawater</td>
+<td>ADNOC&rsquo;s estimate</td>
+</tr>
+<tr>
+<td>&gt;$7,000 vs ~$2,157 per kW</td>
+<td>A gas power plant with CO2 capture against a conventional one</td>
+<td>Jefferies and BloombergNEF estimates</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What not to fall for.</strong></p>
+<ul>
+<li>Borouge: &ldquo;up to +20% efficiency, −20% downtime, −15% costs&rdquo; are demonstration results that do not say who calculated them or against what baseline.</li>
+<li>PCC Hydrogen: &ldquo;zero NOx&rdquo; and &ldquo;hydrogen at half the price&rdquo; are company statements; there are no operating data yet.</li>
+<li>Emerson AVA and Siemens Eigen: no figures and no named customers.</li>
+<li>Blogs and &ldquo;market reports&rdquo; such as &ldquo;AI twins cut refinery downtime by 35%&rdquo;: a figure with no plant and no source.</li>
+<li>Reliance: &ldquo;the world&rsquo;s first fully autonomous refinery&rdquo; in Jamnagar is a statement of intent (June 2026) without metrics or dates.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.prnewswire.com/news-releases/emerson-advances-industrial-ai-platform-with-new-agentic-capabilities-302952965.html" target="_blank" rel="noopener">Emerson: Emerson Advances Industrial AI Platform with New Agentic Capabilities</a></li>
+<li><a href="https://newsbytesapp.com/news/science/siemens-launches-eigen-engineering-agent-for-factory-automation-in-india/tldr" target="_blank" rel="noopener">NewsBytes: Siemens launches Eigen Engineering Agent in India</a></li>
+<li><a href="https://arxiv.org/pdf/2608.18565" target="_blank" rel="noopener">arXiv: SemaPLC</a></li>
+<li><a href="https://www.arcweb.com/blog/honeywell-borouge-move-ai-powered-control-rooms-phased-deployment-autonomous-operations" target="_blank" rel="noopener">ARC Advisory: Honeywell and Borouge move to phased deployment of autonomous operations</a></li>
+<li><a href="https://arxiv.org/html/2612.33286" target="_blank" rel="noopener">arXiv: Defending LLM Agents That Write to Industrial Controllers</a></li>
+<li><a href="https://arxiv.org/pdf/2611.05179" target="_blank" rel="noopener">arXiv: OperAItor</a></li>
+<li><a href="https://www.cybersecurityinstitute.com/blog/?p=6509" target="_blank" rel="noopener">IT/OT Security Weekly, December 20, 2026</a></li>
+<li><a href="https://www.cisa.gov/news-events/ics-advisories" target="_blank" rel="noopener">CISA: ICS Advisories</a></li>
+<li><a href="https://www.yokogawa.com/news/press-releases/2026/2026-11-25/" target="_blank" rel="noopener">Yokogawa: OpreX Universal Autonomous Control System R1.01</a></li>
+<li><a href="https://control.com/news/yokogawa-brings-dcs-features-to-its-new-oprex-plc-platform/" target="_blank" rel="noopener">Control.com: Yokogawa brings DCS features to its new OpreX PLC platform</a></li>
+<li><a href="https://en.edaily.co.kr/news/eda202612155334/" target="_blank" rel="noopener">EDAILY: SK Incheon Petrochemical, IntelliVix and SKT pilot</a></li>
+<li><a href="https://www.sohu.com/a/1119063092_121123883" target="_blank" rel="noopener">Sohu: PetroChina Lanhai New Materials project fully completed and on stream (in Chinese)</a></li>
+<li><a href="https://www.chinanews.com.cn/cj/2026/12-14/10748397.shtml" target="_blank" rel="noopener">China News Service: Sinopec&rsquo;s first thousand-tonne propylene elastomer project starts up (in Chinese)</a></li>
+<li><a href="https://www.hydrocarbonprocessing.com/news/2026/12/pcc-hydrogen-starts-up-first-of-its-kind-ethanol-to-hydrogen-plant/" target="_blank" rel="noopener">Hydrocarbon Processing: PCC Hydrogen starts up ethanol-to-hydrogen plant</a></li>
+<li><a href="https://www.thenationalnews.com/business/energy/2026/12/09/adnoc-and-taqa-start-production-at-22bn-seawater-treatment-plant/" target="_blank" rel="noopener">The National: ADNOC and TAQA start production at seawater treatment plant</a></li>
+<li><a href="https://smartwatermagazine.com/news/smart-water-magazine/adnoc-and-taqas-us2-2bn-oilfield-water-project-in-abu-dhabi-reaches-first-water-at-its-seawater-treatment-plant" target="_blank" rel="noopener">Smart Water Magazine: ADNOC and TAQA first water</a></li>
+<li><a href="https://constructiondive.com/news/construction-begins-large-gas-plant-carbon-capture/886542" target="_blank" rel="noopener">Construction Dive: Broadwing Energy Center</a></li>
+<li><a href="https://chemindigest.com/reliance-plans-worlds-first-fully-autonomous-refinery-at-jamnagar/" target="_blank" rel="noopener">Chemindigest: Reliance plans autonomous refinery at Jamnagar</a></li>
+</ul></div>
+  <nav class="pager"><a href="2026-12-21-prom.html">← Industry This Week, December 21, 2026</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>DenNews — science and industry, week by week. New issues twice a week.</p>
+    <p class="muted">The reviews are prepared from open sources with the help of the AI assistant Claude; every story links to its source. This is not investment, medical or engineering advice.</p>
+    <a class="counter" href="https://metrika.yandex.ru/stat/?id=116011488&amp;from=informer" target="_blank" rel="nofollow"><img src="https://informer.yandex.ru/informer/116011488/3_1_FFFFFFFF_EFEFEFFF_0_pageviews" style="width:88px;height:31px;border:0" alt="Yandex Metrica" title="Views today" onerror="this.parentNode.style.display='none'"></a>
+  </div>
+</footer>
+</body>
+</html>
