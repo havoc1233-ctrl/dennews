@@ -140,3 +140,5 @@ h2.week::after{content:"";flex:1;height:2px;background:var(--ink);opacity:.85;mi
 .contact-teaser .more{color:var(--nauka);flex:none;font-weight:600}
 @media(max-width:520px){nav{gap:10px}nav a{font-size:13px}}
 .cover{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 18px;aspect-ratio:16/5;object-fit:cover;background:#0b1e33}
+/* на телефонах шапка не липнет: в Safari текст проступал над ней */
+@media(max-width:900px){.top{position:static}}
