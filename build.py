@@ -53,7 +53,7 @@ TXT = {
         "intro": "Что нового в науке и что реально внедряют на заводах мира — коротко, с цифрами и ссылками на первоисточники.",
         "art": "Наука и промышленность", "fresh": "Свежие выпуски", "past": "Прошлые выпуски",
         "all": "Весь архив →", "archive": "Архив", "archive_h1": "Архив по неделям",
-        "lab": "Лаборатория", "lab_text": "Наши исследования ИИ: индикатор достоверности ответов нейросетей и непрерывная работа ИИ-агентов. Что проверяем, как и что получается.",
+        "lab": "Лаборатория", "lab_text": "«Ноосфера» — новый исследовательский проект. Также в Лаборатории — Индикатор достоверности ИИ и Континуум.",
         "open": "Открыть →", "home_title": "наука и промышленность за неделю",
     },
     "en": {
@@ -69,7 +69,7 @@ TXT = {
         "intro": "What is new in science and what plants around the world are actually deploying: short, with figures and links to the sources.",
         "art": "Science and industry", "fresh": "Latest issues", "past": "Earlier issues",
         "all": "Full archive →", "archive": "Archive", "archive_h1": "Archive by week",
-        "lab": "Lab", "lab_text": "Our AI research: a reliability indicator for neural network answers and continuous work by AI agents. What we test, how, and what comes out of it.",
+        "lab": "Lab", "lab_text": "Noosphere is our new research project. The Lab is also home to the AI Reliability Indicator and Continuum.",
         "open": "Open →", "home_title": "science and industry, week by week",
     },
 }
